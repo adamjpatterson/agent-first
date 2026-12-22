@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent First"
+  short_description: "Design apps that agents can operate and inspect"
