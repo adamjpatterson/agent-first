@@ -36,3 +36,11 @@ including configured record paths, correlated events, unavailable terminal input
 and explicit resume semantics. This was an editorial and packaging review, not
 an independent agent trial or a measurement of improved development outcomes.
 Use the skill on subsequent application work to assess its behavioral usefulness.
+
+## Bootstrap Graph follow-up — 2026-12-25
+
+Refined the skill using shared-selection protection, revision-bound graph edits,
+and bounded event inspection in Bootstrap Graph. Added guidance and examples for
+binding actions to inspected state, delegating redundant revision-ID copying to
+the application, and distinguishing partial evidence from complete journals.
+These are interface lessons, not claims that the skill improves model reasoning.

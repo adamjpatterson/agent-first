@@ -3,7 +3,7 @@ name: agent-first
 description: Design and review applications so agents can discover capabilities, operate workflows, inspect results, and recover through programmatic interfaces. Use when creating an application, adding or improving a CLI or API, separating application behavior from a GUI, or investigating whether an agent can use the software effectively.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Agent-first application design
@@ -64,6 +64,14 @@ rewrite when adapting existing software.
   let callers query its identity and status; make repetition safe where practical.
   Distinguish resuming existing work from starting new work.
 
+When selection or state can change between inspection and invocation, bind the
+operation to the resource and revision the caller actually inspected. A GUI's
+current selection is not enough for another client or a delayed request. Use
+explicit resource IDs and a revision or digest where stale state matters; reject
+a mismatch with a way to read current state rather than silently applying it to
+another resource. Let the application manage bookkeeping that a caller need not
+copy, while retaining the conflict checks at the execution boundary.
+
 ## Make outcomes inspectable
 
 Expose enough current state and execution evidence to explain what happened.
@@ -76,6 +84,12 @@ Support useful filtering or pagination as evidence grows. Expose actual request
 and result data where needed for diagnosis, with credentials and other protected
 information excluded. Give callers a documented recovery path for failure,
 partial completion, cancellation, or interruption as applicable to the task.
+
+Make evidence limits visible. If a query returns only recent events, a truncated
+result, or a summary, explain that scope and provide a way to retrieve the detail
+needed for the workflow. Do not let a caller mistake an empty filtered view for
+proof that nothing happened. Keep complete diagnostic records separate from the
+state the application intentionally supplies to its model or worker.
 
 Keep authorization and ownership checks in the application boundary shared by
 all interfaces. An agent-facing interface uses the same permission model as

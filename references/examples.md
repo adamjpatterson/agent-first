@@ -89,6 +89,30 @@ Several details matter more than merely returning JSON:
 
 These are examples of interface semantics that let a caller act and investigate.
 
+## Bind work to inspected state and describe evidence limits
+
+In a shared control panel, client A can inspect one instance while client B
+selects another. A delayed action from A should carry the instance identity it
+was intended for. Configuration saves can also carry the digest from the read
+that produced the edit. A mismatch is a reason to refresh or resolve a conflict,
+rather than apply an edit to whatever happens to be selected now.
+
+Bootstrap Graph's Host API documents an instance header for this purpose and a
+configuration digest for saves. Its event endpoint returns a bounded recent view;
+the inspection CLI can read the saved journal in more detail. An agent reviewing
+a long run needs to know which view it has before claiming it checked every event.
+
+Model-controlled graph edits illustrate another boundary. The Host already knows
+which revision it supplied for a request, so it can bind the edit to that revision
+without asking the model to copy a long revision ID. The worker still checks for
+conflicts. Removing redundant caller bookkeeping does not require removing the
+underlying integrity check.
+
+These distinctions also help experiments: a model's retained working state and
+the Host's diagnostic history serve different purposes. Keep their access and
+inclusion rules explicit so an investigation can identify the information the
+model actually received.
+
 ## Explore a workflow before declaring it usable
 
 For an application that submits background jobs, an exploratory session could be:
